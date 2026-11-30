@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Member FAQ Center | UMWA Local 8982
+  </title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="/assets/images/umwa-logo.png">
+
+  <meta
+    name="theme-color"
+    content="#d5a328">
+
+  <link
+    rel="stylesheet"
+    href="/assets/css/site.css">
+
+
+  <style>
+
+    .faq-hero {
+      padding: 75px 24px 50px;
+
+      text-align: center;
+
+      background:
+        radial-gradient(
+          circle at 50% 15%,
+          rgba(213, 163, 40, 0.16),
+          transparent 38%
+        ),
+        #090909;
+    }
+
+
+    .faq-hero h1 {
+      margin: 0;
+
+      font-size:
+        clamp(2.8rem, 8vw, 5.5rem);
+
+      line-height: 0.95;
+    }
+
+
+    .faq-hero h1 span {
+      color: var(--gold);
+    }
+
+
+    .faq-hero .intro {
+      max-width: 760px;
+
+      margin: 22px auto 0;
+
+      color: #c7c7c7;
+
+      line-height: 1.65;
+    }
+
+
+    .faq-section {
+      padding: 55px 24px;
+
+      background: #101010;
+    }
+
+
+    .faq-section.alt {
+      background: #090909;
+    }
+
+
+    .faq-container {
+      max-width: 950px;
+
+      margin: auto;
+    }
+
+
+    .faq-card {
+      padding: 30px;
+
+      background: #181818;
+
+      border: 1px solid #303030;
+      border-left: 6px solid var(--gold);
+
+      border-radius: 9px;
+    }
+
+
+    .faq-card h2 {
+      margin: 4px 0 12px;
+
+      color: #ffffff;
+
+      font-size:
+        clamp(1.6rem, 5vw, 2.4rem);
+    }
+
+
+    .faq-card p,
+    .faq-card li {
+      color: #bcbcbc;
+
+      line-height: 1.65;
+    }
+
+
+    .faq-card strong {
+      color: #ffffff;
+    }
+
+
+    .faq-search-wrap {
+      max-width: 950px;
+
+      margin: auto;
+
+      padding: 0 24px 10px;
+    }
+
+
+    .faq-search-card {
+      margin-top: -20px;
+
+      padding: 24px;
+
+      background: #181818;
+
+      border: 1px solid #333333;
+      border-top: 5px solid var(--gold);
+
+      border-radius: 10px;
+    }
+
+
+    .faq-search-card label {
+      display: block;
+
+      margin-bottom: 9px;
+
+      color: #ffffff;
+
+      font-size: 0.82rem;
+      font-weight: 900;
+
+      letter-spacing: 0.7px;
+
+      text-transform: uppercase;
+    }
+
+
+    #faqSearch {
+      width: 100%;
+
+      min-height: 50px;
+
+      padding: 13px 15px;
+
+      color: #ffffff;
+
+      background: #202020;
+
+      border: 1px solid #444444;
+
+      border-radius: 6px;
+
+      font: inherit;
+    }
+
+
+    #faqSearch:focus {
+      outline: 2px solid var(--gold);
+
+      border-color: var(--gold);
+    }
+
+
+    .faq-search-status {
+      margin: 10px 0 0;
+
+      color: #888888;
+
+      font-size: 0.82rem;
+    }
+
+
+    .quick-links {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-top: 24px;
+    }
+
+
+    .quick-link {
+      display: block;
+
+      padding: 18px;
+
+      color: #ffffff;
+
+      background: #202020;
+
+      border: 1px solid #3a3a3a;
+
+      border-radius: 7px;
+
+      text-decoration: none;
+    }
+
+
+    .quick-link:hover {
+      color: #090909;
+
+      background: var(--gold);
+
+      border-color: var(--gold);
+    }
+
+
+    .quick-link strong {
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: inherit;
+    }
+
+
+    .quick-link span {
+      color: #a9a9a9;
+
+      font-size: 0.86rem;
+
+      line-height: 1.45;
+    }
+
+
+    .quick-link:hover span {
+      color: #292000;
+    }
+
+
+    .faq-list {
+      display: grid;
+
+      gap: 12px;
+
+      margin-top: 24px;
+    }
+
+
+    .faq-item {
+      padding: 18px 20px;
+
+      background: #202020;
+
+      border: 1px solid #383838;
+
+      border-radius: 7px;
+    }
+
+
+    .faq-item summary {
+      color: #ffffff;
+
+      font-weight: 900;
+
+      cursor: pointer;
+    }
+
+
+    .faq-item p {
+      margin-bottom: 0;
+    }
+
+
+    .faq-item a {
+      color: var(--gold-light);
+
+      font-weight: 800;
+    }
+
+
+    .faq-item a:hover {
+      color: #ffffff;
+    }
+
+
+    .faq-category[hidden],
+    .faq-item[hidden] {
+      display: none !important;
+    }
+
+
+    .urgent-box {
+      padding: 24px;
+
+      background: #201b0d;
+
+      border: 1px solid #5a4815;
+      border-left: 6px solid var(--gold);
+
+      border-radius: 8px;
+    }
+
+
+    .urgent-box strong {
+      display: block;
+
+      margin-bottom: 8px;
+
+      color: var(--gold-light);
+
+      font-size: 1.1rem;
+    }
+
+
+    .urgent-box p {
+      margin-bottom: 0;
+    }
+
+
+    .no-results {
+      display: none;
+
+      max-width: 950px;
+
+      margin: 30px auto;
+
+      padding: 24px;
+
+      color: #aaaaaa;
+
+      background: #181818;
+
+      border: 1px dashed #444444;
+
+      border-radius: 8px;
+
+      text-align: center;
+    }
+
+
+    @media (max-width: 650px) {
+
+      .faq-hero {
+        padding:
+          55px 20px 40px;
+      }
+
+
+      .faq-section {
+        padding:
+          40px 20px;
+      }
+
+
+      .faq-card {
+        padding:
+          24px 20px;
+      }
+
+
+      .faq-search-wrap {
+        padding:
+          0 20px 10px;
+      }
+
+
+      .quick-links {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <div class="header-inner">
+
+      <div class="brand">
+
+        <a
+          class="brand-link"
+          href="/">
+
+          <img
+            class="umwa-logo"
+            src="/assets/images/umwa-logo.png"
+            alt="United Mine Workers of America">
+
+          <span class="local-number">
+            LOCAL 8982
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <nav class="main-nav">
+
+        <a href="/">
+          Home
+        </a>
+
+        <a href="/meeting.html">
+          Meeting Center
+        </a>
+
+        <a href="/rights.html">
+          Know Your Rights
+        </a>
+
+        <a href="/fmla.html">
+          FMLA
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+
+    <!-- HERO -->
+
+    <section class="faq-hero">
+
+      <p class="eyebrow">
+        MEMBER RESOURCE
+      </p>
+
+      <h1>
+        MEMBER
+        <span>FAQ CENTER</span>
+      </h1>
+
+      <p class="intro">
+        Not sure where to find something?
+        Start here for quick answers and links to Local 8982
+        meetings, FMLA information, workplace rights,
+        safety resources, member resources, and website help.
+      </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="faq-search-wrap">
+
+      <div class="faq-search-card">
+
+        <label for="faqSearch">
+          Search Member FAQs
+        </label>
+
+        <input
+          id="faqSearch"
+          type="search"
+          autocomplete="off"
+          placeholder="Try: FMLA, attendance, meeting, safety, grievance...">
+
+        <p
+          id="faqSearchStatus"
+          class="faq-search-status">
+          Search questions and resources below.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUICK LINKS -->
+
+    <section class="faq-section">
+
+      <div class="faq-container">
+
+        <div class="faq-card">
+
+          <p class="eyebrow">
+            QUICK LINKS
+          </p>
+
+          <h2>
+            Where do you need to go?
+          </h2>
+
+          <div class="quick-links">
+
+
+            <a
+              class="quick-link"
+              href="/meeting.html">
+
+              <strong>
+                🗓️ Meeting Center
+              </strong>
+
+              <span>
+                Next meeting, meeting topics, directions,
+                and meeting recaps.
+              </span>
+
+            </a>
+
+
+            <a
+              class="quick-link"
+              href="/fmla.html">
+
+              <strong>
+                🏥 FMLA &amp; Medical Leave
+              </strong>
+
+              <span>
+                Eligibility, intermittent leave,
+                call-offs, certification, attendance,
+                and FMLA protections.
+              </span>
+
+            </a>
+
+
+            <a
+              class="quick-link"
+              href="/rights.html">
+
+              <strong>
+                ⚖️ Know Your Rights
+              </strong>
+
+              <span>
+                Workplace, union, and mine-safety
+                rights information.
+              </span>
+
+            </a>
+
+
+            <a
+              class="quick-link"
+              href="https://members.umwa8982.org">
+
+              <strong>
+                🔒 Member Resources
+              </strong>
+
+              <span>
+                Secure Local 8982 member information,
+                agreements, forms, and resources.
+              </span>
+
+            </a>
+
+
+            <a
+              class="quick-link"
+              href="/#meetings">
+
+              <strong>
+                📍 Next Union Meeting
+              </strong>
+
+              <span>
+                Quickly return to the next regular
+                Local 8982 meeting information.
+              </span>
+
+            </a>
+
+
+            <a
+              class="quick-link"
+              href="/#contact">
+
+              <strong>
+                ✉️ Contact the Local
+              </strong>
+
+              <span>
+                Find Local 8982 contact information
+                when you need assistance.
+              </span>
+
+            </a>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- URGENT MATTERS -->
+
+    <section class="faq-section alt">
+
+      <div class="faq-container">
+
+        <div class="urgent-box">
+
+          <strong>
+            Time-sensitive problem?
+          </strong>
+
+          <p>
+            Do not rely only on the website for discipline,
+            discharge, an imminent safety hazard, a grievance
+            deadline, an approaching FMLA deadline, or another
+            time-sensitive matter. Contact an appropriate
+            Local 8982 representative promptly.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MEETING FAQ -->
+
+    <section
+      class="faq-section faq-category"
+      data-faq-category="meetings meeting union recap topic">
+
+      <div class="faq-container">
+
+        <div class="faq-card">
+
+          <p class="eyebrow">
+            MEETINGS
+          </p>
+
+          <h2>
+            Union Meeting Questions
+          </h2>
+
+
+          <div class="faq-list">
+
+
+            <details
+              class="faq-item"
+              data-faq="next union meeting date time location directions">
+
+              <summary>
+                When is the next Local 8982 union meeting?
+              </summary>
+
+              <p>
+                The Meeting Center shows the next meeting
+                date, time, location, and directions.
+              </p>
+
+              <p>
+                <a href="/meeting.html#next-meeting">
+                  View the next meeting
+                </a>
+              </p>
+
+            </details>
+
+
+            <details
+              class="faq-item"
+              data-faq="bring up meeting topic suggestion question concern submit">
+
+              <summary>
+                How do I submit something I want brought up at the meeting?
+              </summary>
+
+              <p>
+                Use the Bring It Up at the Meeting section
+                to submit a question, concern, suggestion,
+                or other topic for Local leadership to know
+                about before the meeting.
+              </p>
+
+              <p>
+                <a href="/meeting.html#bring-it-up">
+                  Submit a meeting topic
+                </a>
+              </p>
+
+            </details>
+
+
+            <details
+              class="faq-item"
+              data-faq="meeting recap previous meetings archive announcements">
+
+              <summary>
+                Where can I read meeting recaps?
+              </summary>
+
+              <p>
+                Published meeting recaps are available in
+                the Meeting Center. The newest published
+                recap appears first, with previous recaps
+                kept in the archive below it.
+              </p>
+
+              <p>
+                <a href="/meeting.html#recaps">
+                  View meeting recaps
+                </a>
+              </p>
+
+            </details>
+
+
+            <details
+              class="faq-item"
+              data-faq="urgent grievance discipline discharge deadline meeting form">
+
+              <summary>
+                Should I use the meeting-topic form for an urgent grievance or discipline issue?
+              </summary>
+
+              <p>
+                No. Do not rely on the meeting-topic form
+                for urgent grievances, discipline,
+                discharge, imminent safety hazards, or
+                matters involving an approaching deadline.
+              </p>
+
+              <p>
+                Contact an appropriate Local 8982
+                representative directly for time-sensitive
+                matters.
+              </p>
+
+            </details>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FMLA FAQ -->
+
+    <section
+      class="faq-section alt faq-category"
+      data-faq-category="fmla medical leave attendance certification intermittent call off">
+
+      <div class="faq-container">
+
+        <div class="faq-card">
+
+          <p class="eyebrow">
+            FMLA &amp; MEDICAL LEAVE
+          </p>
+
+          <h2>
+            FMLA Questions
+          </h2>
+
+
+          <div class="faq-list">
+
+
+            <details
+              class="faq-item"
+              data-faq="fmla eligible eligibility 1250 hours 12 months 50 employees 75 miles">
+
+              <summary>
+                How do I find out if I may be eligible for FMLA?
+              </summary>
+
+              <p>
+                The FMLA resource explains the general
+                federal eligibility requirements and links
+                directly to official U.S. Department of
+                Labor information.
+              </p>
+
+              <p>
+                <a href="/fmla.html">
+                  Review FMLA eligibility
+                </a>
+              </p>
+
+            </details>
+
+
+            <details
+              class="faq-item"
+              data-faq="intermittent fmla appointments flare up reduced schedule hours">
+
+              <summary>
+                Where can I learn about intermittent FMLA?
+              </summary>
+
+              <p>
+                The FMLA page has a dedicated intermittent
+                leave section covering recurring treatment,
+                reduced schedules, and qualifying
+                intermittent leave.
+              </p>
+
+              <p>
+                <a href="/fmla.html#intermittent-fmla">
+                  View intermittent FMLA guidance
+                </a>
+              </p>
+
+            </details>
+
+
+            <details
+              class="faq-item"
+              data-faq="call off notice procedure fmla absence employer computer">
+
+              <summary>
+                What should I know about calling off for an FMLA-related absence?
+              </summary>
+
+              <p>
+                Review the Call-Off &amp; Notice section for
+                general Department of Labor guidance and the
+                Local 8982 workplace-process 
+                normalizeFaqText(
+[
+item.dataset.faq,
+item.textContent,
+categoryText
+].join(" ")
+);
+ 
+ 
+const matches =
+!search ||
+searchableText.includes(
+search
+);
+ 
+ 
+item.hidden =
+!matches;
+ 
+ 
+if (matches) {
+ 
+categoryHasMatch =
+true;
+ 
+visibleItems += 1;
+}
+ 
+}
+);
+ 
+ 
+category.hidden =
+!categoryHasMatch;
+}
+);
+ 
+ 
+if (!search) {
+ 
+faqSearchStatus.textContent =
+"Search questions and resources below.";
+ 
+} else {
+ 
+faqSearchStatus.textContent =
+visibleItems === 1
+? "1 matching question found."
+: visibleItems +
+" matching questions found.";
+}
+ 
+ 
+faqNoResults.style.display =
+visibleItems === 0
+? "block"
+: "none";
+}
+ 
+ 
+faqSearch.addEventListener(
+"input",
+filterFaqs
+);
+ 
+ 
+filterFaqs();
+ 
+</script>
+ 
+ 
+</body>
+ 
+</html>
