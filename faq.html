@@ -1374,268 +1374,276 @@
   <!-- FAQ SEARCH -->
 
   <script>
+  document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-    document.addEventListener(
-      "DOMContentLoaded",
-      function () {
+      const faqSearch =
+        document.getElementById(
+          "faqSearch"
+        );
 
-        const faqSearch =
-          document.getElementById(
-            "faqSearch"
+      const faqSearchButton =
+        document.getElementById(
+          "faqSearchButton"
+        );
+
+      const faqSearchStatus =
+        document.getElementById(
+          "faqSearchStatus"
+        );
+
+      const faqNoResults =
+        document.getElementById(
+          "faqNoResults"
+        );
+
+      const faqCategories =
+        Array.from(
+          document.querySelectorAll(
+            ".faq-category"
+          )
+        );
+
+
+      if (
+        !faqSearch ||
+        !faqSearchButton ||
+        !faqSearchStatus ||
+        !faqNoResults
+      ) {
+        console.error(
+          "Member FAQ search elements were not found."
+        );
+
+        return;
+      }
+
+
+      function normalizeFaqText(value) {
+
+        return String(value || "")
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+
+      function filterFaqs() {
+
+        const search =
+          normalizeFaqText(
+            faqSearch.value
           );
 
-                const faqSearchButton =
-          document.getElementById(
-            "faqSearchButton"
-          );
 
-        const faqSearchStatus =
-          document.getElementById(
-            "faqSearchStatus"
-          );
-
-        const faqNoResults =
-          document.getElementById(
-            "faqNoResults"
-          );
-
-        const faqCategories =
-          Array.from(
-            document.querySelectorAll(
-              ".faq-category"
-            )
-          );
+        let visibleItems = 0;
 
 
-        if (
-          !faqSearch ||
-          !faqSearchStatus ||
-          !faqNoResults
+        faqCategories.forEach(
+          function (category) {
+
+            const categoryKeywords =
+              normalizeFaqText(
+                category.getAttribute(
+                  "data-faq-category"
+                )
+              );
+
+
+            const items =
+              Array.from(
+                category.querySelectorAll(
+                  ".faq-item"
+                )
+              );
+
+
+            let categoryHasMatch =
+              false;
+
+
+            items.forEach(
+              function (item) {
+
+                const itemKeywords =
+                  normalizeFaqText(
+                    item.getAttribute(
+                      "data-faq"
+                    )
+                  );
+
+
+                const itemText =
+                  normalizeFaqText(
+                    item.textContent
+                  );
+
+
+                const searchableText =
+                  [
+                    categoryKeywords,
+                    itemKeywords,
+                    itemText
+                  ].join(" ");
+
+
+                const matches =
+                  search === "" ||
+                  searchableText.includes(
+                    search
+                  );
+
+
+                item.style.display =
+                  matches
+                    ? ""
+                    : "none";
+
+
+                if (matches) {
+
+                  categoryHasMatch =
+                    true;
+
+                  visibleItems += 1;
+                }
+              }
+            );
+
+
+            category.style.display =
+              categoryHasMatch
+                ? ""
+                : "none";
+          }
+        );
+
+
+        if (search === "") {
+
+          faqSearchStatus.textContent =
+            "Search questions and resources below.";
+
+        } else if (
+          visibleItems === 1
         ) {
 
-          console.error(
-            "Member FAQ search elements were not found."
-          );
+          faqSearchStatus.textContent =
+            "1 matching question found.";
 
+        } else {
+
+          faqSearchStatus.textContent =
+            visibleItems +
+            " matching questions found.";
+        }
+
+
+        faqNoResults.style.display =
+          visibleItems === 0
+            ? "block"
+            : "none";
+
+
+        return visibleItems;
+      }
+
+
+      function goToFaqResults() {
+
+        const visibleItems =
+          filterFaqs();
+
+
+        if (visibleItems === 0) {
           return;
         }
 
 
-        function normalizeFaqText(value) {
+        const allItems =
+          Array.from(
+            document.querySelectorAll(
+              ".faq-item"
+            )
+          );
 
-          return String(value || "")
-            .toLowerCase()
-            .replace(/\s+/g, " ")
-            .trim();
+
+        const firstMatch =
+          allItems.find(
+            function (item) {
+
+              return (
+                window.getComputedStyle(
+                  item
+                ).display !== "none"
+              );
+            }
+          );
+
+
+        if (!firstMatch) {
+          return;
         }
 
-                function goToFaqResults() {
 
-          filterFaqs();
-
-
-          const firstMatch =
-            document.querySelector(
-              ".faq-item:not(.faq-hidden)"
-            );
+        firstMatch.open = true;
 
 
-          if (firstMatch) {
+        window.setTimeout(
+          function () {
 
             firstMatch.scrollIntoView({
               behavior: "smooth",
               block: "center"
             });
 
-
-            firstMatch.open = true;
-          }
-        }
-
-        function filterFaqs() {
-
-          const search =
-            normalizeFaqText(
-              faqSearch.value
-            );
+          },
+          75
+        );
+      }
 
 
-          let visibleItems = 0;
+      faqSearchButton.addEventListener(
+        "click",
+        goToFaqResults
+      );
 
 
-          faqCategories.forEach(
-            function (category) {
+      faqSearch.addEventListener(
+        "keydown",
+        function (event) {
 
-              const categoryKeywords =
-                normalizeFaqText(
-                  category.getAttribute(
-                    "data-faq-category"
-                  )
-                );
-
-
-              const items =
-                Array.from(
-                  category.querySelectorAll(
-                    ".faq-item"
-                  )
-                );
-
-
-              let categoryHasMatch =
-                false;
-
-
-              items.forEach(
-                function (item) {
-
-                  const itemKeywords =
-                    normalizeFaqText(
-                      item.getAttribute(
-                        "data-faq"
-                      )
-                    );
-
-
-                  const itemText =
-                    normalizeFaqText(
-                      item.textContent
-                    );
-
-
-                  const searchableText =
-                    [
-                      categoryKeywords,
-                      itemKeywords,
-                      itemText
-                    ].join(" ");
-
-
-                  const matches =
-                    search === "" ||
-                    searchableText.includes(
-                      search
-                    );
-
-
-                  if (matches) {
-
-  item.style.display =
-    "block";
-
-  categoryHasMatch =
-    true;
-
-  visibleItems += 1;
-
-} else {
-
-  item.style.display =
-    "none";
-}
-
-                }
-              );
-
-
-              if (categoryHasMatch) {
-
-  category.style.display =
-    "";
-
-} else {
-
-  category.style.display =
-    "none";
-}
-
-            }
-          );
-
-
-          if (search === "") {
-
-            faqSearchStatus.textContent =
-              "Search questions and resources below.";
-
-          } else if (
-            visibleItems === 1
+          if (
+            event.key === "Enter"
           ) {
 
-            faqSearchStatus.textContent =
-              "1 matching question found.";
+            event.preventDefault();
 
-          } else {
-
-            faqSearchStatus.textContent =
-              visibleItems +
-              " matching questions found.";
+            goToFaqResults();
           }
-
-
-          faqNoResults.style.display =
-            visibleItems === 0
-              ? "block"
-              : "none";
-          if (
-  search !== "" &&
-  visibleItems > 0
-) {
-
-  const firstMatch =
-    document.querySelector(
-      ".faq-item:not(.faq-hidden)"
-    );
-
-  if (firstMatch) {
-
-    firstMatch.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }
-}
         }
-
-                faqSearchButton.addEventListener(
-          "click",
-          goToFaqResults
-        );
+      );
 
 
-        faqSearch.addEventListener(
-          "keydown",
-          function (event) {
-
-            if (event.key === "Enter") {
-
-              event.preventDefault();
-
-              goToFaqResults();
-            }
-          }
-        );
-
-        faqSearch.addEventListener(
-          "input",
-          filterFaqs
-        );
+      faqSearch.addEventListener(
+        "input",
+        filterFaqs
+      );
 
 
-        faqSearch.addEventListener(
-          "search",
-          filterFaqs
-        );
+      faqSearch.addEventListener(
+        "search",
+        filterFaqs
+      );
 
 
-        filterFaqs();
-
-      }
-    );
-
-  </script>
-
-
+      filterFaqs();
+    }
+  );
+</script>
+  
+ 
 </body>
 
 </html>
