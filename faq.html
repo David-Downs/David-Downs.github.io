@@ -248,10 +248,9 @@
     }
 
 
-    .faq-category.faq-hidden,
-    .faq-item.faq-hidden {
-      display: none !important;
-    }
+    .faq-hidden {
+  display: none !important;
+}
 
 
     .urgent-box {
@@ -1451,21 +1450,19 @@
 
                   if (matches) {
 
-                    item.classList.remove(
-                      "faq-hidden"
-                    );
+  item.style.display =
+    "block";
 
-                    categoryHasMatch =
-                      true;
+  categoryHasMatch =
+    true;
 
-                    visibleItems += 1;
+  visibleItems += 1;
 
-                  } else {
+} else {
 
-                    item.classList.add(
-                      "faq-hidden"
-                    );
-                  }
+  item.style.display =
+    "none";
+}
 
                 }
               );
@@ -1473,16 +1470,14 @@
 
               if (categoryHasMatch) {
 
-                category.classList.remove(
-                  "faq-hidden"
-                );
+  category.style.display =
+    "";
 
-              } else {
+} else {
 
-                category.classList.add(
-                  "faq-hidden"
-                );
-              }
+  category.style.display =
+    "none";
+}
 
             }
           );
