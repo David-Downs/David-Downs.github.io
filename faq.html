@@ -135,6 +135,31 @@
       text-transform: uppercase;
     }
 
+        .faq-search-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+
+    #faqSearchButton {
+      flex-shrink: 0;
+      min-height: 50px;
+      padding: 12px 20px;
+      color: #090909;
+      background: var(--gold);
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+
+    #faqSearchButton:hover {
+      background: var(--gold-light);
+    }
 
     #faqSearch {
       width: 100%;
@@ -290,6 +315,14 @@
 
     @media (max-width: 650px) {
 
+            .faq-search-row {
+        flex-direction: column;
+      }
+
+      #faqSearchButton {
+        width: 100%;
+      }
+
       .faq-hero {
         padding: 55px 20px 40px;
       }
@@ -411,11 +444,21 @@
           Search Member FAQs
         </label>
 
-        <input
-          id="faqSearch"
-          type="search"
-          autocomplete="off"
-          placeholder="Try: FMLA, attendance, meeting, safety, grievance...">
+               <div class="faq-search-row">
+
+          <input
+            id="faqSearch"
+            type="search"
+            autocomplete="off"
+            placeholder="Try: FMLA, attendance, meeting, safety, grievance...">
+
+          <button
+            id="faqSearchButton"
+            type="button">
+            Search
+          </button>
+
+        </div>
 
         <p
           id="faqSearchStatus"
@@ -1341,6 +1384,11 @@
             "faqSearch"
           );
 
+                const faqSearchButton =
+          document.getElementById(
+            "faqSearchButton"
+          );
+
         const faqSearchStatus =
           document.getElementById(
             "faqSearchStatus"
@@ -1381,6 +1429,28 @@
             .trim();
         }
 
+                function goToFaqResults() {
+
+          filterFaqs();
+
+
+          const firstMatch =
+            document.querySelector(
+              ".faq-item:not(.faq-hidden)"
+            );
+
+
+          if (firstMatch) {
+
+            firstMatch.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+
+
+            firstMatch.open = true;
+          }
+        }
 
         function filterFaqs() {
 
@@ -1507,8 +1577,44 @@
             visibleItems === 0
               ? "block"
               : "none";
+          if (
+  search !== "" &&
+  visibleItems > 0
+) {
+
+  const firstMatch =
+    document.querySelector(
+      ".faq-item:not(.faq-hidden)"
+    );
+
+  if (firstMatch) {
+
+    firstMatch.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
         }
 
+                faqSearchButton.addEventListener(
+          "click",
+          goToFaqResults
+        );
+
+
+        faqSearch.addEventListener(
+          "keydown",
+          function (event) {
+
+            if (event.key === "Enter") {
+
+              event.preventDefault();
+
+              goToFaqResults();
+            }
+          }
+        );
 
         faqSearch.addEventListener(
           "input",
